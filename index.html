@@ -4,7 +4,15 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>aswin-portfolio</title>
+    <title>Aswin D. — UI/UX & Visual Designer</title>
+    <script>
+      /* Apply the saved theme before first paint (no light flash in dark mode). */
+      try {
+        if (localStorage.getItem("portfolio-theme") === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

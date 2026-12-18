@@ -1,38 +1,31 @@
-
+import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
+import { navLinks } from "./data/navigation";
+import Hero from "./sections/Hero";
+import about from "./sections/About";
+import "./App.css";
+
+/* Temporary anchors so every navigation link has a real target.
+   Replace each one with its section component as it is built. */
+const upcomingSections = navLinks.filter((link) => link.id !== "home");
 
 function App() {
   return (
     <>
       <Navbar />
 
-      <main id="home" className="container section">
-        <p className="section-label">Design System / 01</p>
+      <main>
+        <Hero />
+        <About />
 
-        <h1 className="section-title">
-          Building meaningful digital experiences.
-        </h1>
-
-        <p style={{ marginTop: "16px", maxWidth: "600px" }}>
-          Welcome to my portfolio.
-          Clean layouts, thoughtful details and modern interactions.
-        </p>
-
-        <div style={{
-          display: "flex",
-          gap: "12px",
-          flexWrap: "wrap",
-          marginTop: "30px"
-        }}>
-          <button className="primary-button">
-            View My Work
-          </button>
-
-          <button className="secondary-button">
-            Let's Work Together
-          </button>
-        </div>
+        {upcomingSections.map((link) => (
+          <section key={link.id} id={link.id} className="container section">
+            <p className="section-label">{link.label}</p>
+          </section>
+        ))}
       </main>
+
+      <Footer />
     </>
   );
 }

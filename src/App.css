@@ -4,12 +4,20 @@
 ================================= */
 
 :root {
+  /* Shared width of the floating navbar and footer panels */
+  --shell-width: min(1240px, calc(100% - 2 * var(--page-padding)));
+
   --glass-bg: rgba(255, 255, 255, 0.58);
   --glass-bg-strong: rgba(255, 255, 255, 0.78);
   --glass-border: rgba(255, 255, 255, 0.75);
   --glass-shadow:
     0 8px 32px rgba(31, 41, 55, 0.06),
     0 2px 8px rgba(31, 41, 55, 0.03);
+
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --glass-shadow-lg:
+    0 18px 48px rgba(31, 41, 55, 0.10),
+    0 4px 12px rgba(31, 41, 55, 0.05);
 
   --ambient-blue: rgba(96, 165, 250, 0.16);
   --ambient-purple: rgba(167, 139, 250, 0.10);
@@ -22,6 +30,11 @@
   --glass-shadow:
     0 8px 32px rgba(0, 0, 0, 0.20),
     0 2px 8px rgba(0, 0, 0, 0.12);
+
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --glass-shadow-lg:
+    0 18px 48px rgba(0, 0, 0, 0.38),
+    0 4px 12px rgba(0, 0, 0, 0.2);
 
   --ambient-blue: rgba(37, 99, 235, 0.18);
   --ambient-purple: rgba(124, 58, 237, 0.12);
@@ -73,37 +86,7 @@ body {
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
 }
 
-/* =================================
-   THEME TOGGLE
-================================= */
-
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-
-  border: 1px solid var(--glass-border);
-  border-radius: 50%;
-
-  background: var(--glass-bg);
-  color: var(--color-heading);
-
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-
-  box-shadow: var(--glass-shadow);
-  cursor: pointer;
-
-  transition: var(--transition);
-}
-
-.theme-toggle:hover {
-  color: var(--color-primary);
-  border-color: var(--color-primary);
-  transform: translateY(-2px) rotate(12deg);
-}
+/* THEME TOGGLE styles live in components/ThemeToggle.css */
 
 /* =================================
    BUTTON ENHANCEMENTS
@@ -126,8 +109,7 @@ body {
 ================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .glass-panel,
-  .theme-toggle {
+  .glass-panel {
     transition: none;
   }
 }

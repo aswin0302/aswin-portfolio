@@ -1,0 +1,588 @@
+/* =================================
+   HERO
+   Mobile-first: stacked → tablet (768) → two columns (1024)
+================================= */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  /* Fill the screen below the floating navbar */
+  min-height: calc(100svh - var(--navbar-top, 16px) - var(--navbar-height, 70px));
+  padding-block: 28px 32px;
+
+  /* Floating cards may overlap the edges — never create horizontal scroll */
+  overflow-x: clip;
+}
+
+.hero-inner {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  gap: 56px;
+
+  width: var(--shell-width);
+  margin-inline: auto;
+}
+
+/* =================================
+   CONTENT
+================================= */
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+/* Availability pill */
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 12px;
+
+  background: var(--glass-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  color: var(--color-heading);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.hero-status-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.hero-status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: hero-ping 2.2s ease-out infinite;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+
+  color: var(--color-primary);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.hero-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.hero-title {
+  margin-top: 16px;
+
+  /* 320px → 32px, 390px → 35px, 768px → 59px */
+  font-size: clamp(2rem, 0.6rem + 6.4vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.06;
+}
+
+.hero-word {
+  display: inline-block;
+}
+
+.hero-word.is-accent {
+  color: var(--color-primary);
+}
+
+.hero-description {
+  max-width: 520px;
+  margin-top: 22px;
+  color: var(--color-text);
+  font-size: clamp(16px, 0.95rem + 0.25vw, 18px);
+  line-height: 1.7;
+}
+
+/* Service tags */
+.hero-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+  list-style: none;
+}
+
+.hero-service {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+
+  background: var(--glass-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  box-shadow: var(--glass-highlight);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  color: var(--color-heading);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.2;
+
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.hero-service svg {
+  color: var(--color-primary);
+}
+
+.hero-service:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--color-primary) 45%, transparent);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+/* Buttons */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.hero-actions .primary-button,
+.hero-actions .secondary-button {
+  flex: 1 1 auto;
+  min-height: 52px;
+  padding-inline: 20px;
+  font-size: 15px;
+}
+
+@media (max-width: 379px) {
+  .hero-actions .primary-button,
+  .hero-actions .secondary-button {
+    flex-basis: 100%;
+  }
+}
+
+@media (min-width: 640px) {
+  .hero-actions .primary-button,
+  .hero-actions .secondary-button {
+    flex: 0 0 auto;
+    padding-inline: 26px;
+  }
+}
+
+.hero-actions .primary-button {
+  box-shadow: 0 14px 28px -14px color-mix(in srgb, var(--color-primary) 85%, transparent);
+}
+
+.hero-actions svg {
+  transition: transform var(--transition);
+}
+
+.hero-actions a:hover svg {
+  transform: translateX(3px);
+}
+
+.hero-actions .secondary-button:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.hero-actions a:active {
+  transform: scale(0.97);
+}
+
+/* The dark-theme primary (#60A5FA) is light, so white text fails contrast */
+[data-theme="dark"] .hero-actions .primary-button {
+  color: var(--color-background);
+}
+
+.hero-actions a:focus-visible,
+.hero-scroll:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* =================================
+   PORTRAIT
+================================= */
+
+.hero-visual {
+  position: relative;
+  isolation: isolate;
+
+  width: min(100%, 440px);
+  justify-self: center;
+}
+
+/* Soft blue ambient glow behind the portrait */
+.hero-glow {
+  position: absolute;
+  inset: -14% -18%;
+  z-index: -2;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-primary) 26%, transparent),
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+/* Offset outline — gives the portrait an editorial, layered edge */
+.hero-outline {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 38%, transparent);
+  border-radius: 38px;
+  transform: translate(12px, 12px);
+}
+
+/* Frosted-glass mat around the photo */
+.hero-frame {
+  padding: 8px;
+
+  background: var(--glass-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 36px;
+  box-shadow: var(--glass-highlight), var(--glass-shadow-lg);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.hero-media {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--color-surface-secondary);
+}
+
+.hero-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 14%;
+}
+
+/* ---------- Floating glass cards ---------- */
+
+.hero-float {
+  position: absolute;
+  z-index: 2;
+}
+
+.hero-float--tools {
+  display: none;
+  top: 5%;
+  right: -26px;
+}
+
+.hero-float--current {
+  bottom: 7%;
+  left: -8px;
+}
+
+.hero-card {
+  padding: 12px 16px 12px 14px;
+
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  box-shadow: var(--glass-highlight), var(--glass-shadow-lg);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  will-change: transform;
+}
+
+.hero-card-label {
+  color: var(--color-text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.hero-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 220px;
+  margin-top: 8px;
+  list-style: none;
+}
+
+.hero-tools li {
+  padding: 4px 9px;
+  background: color-mix(in srgb, var(--color-primary) 11%, transparent);
+  border-radius: 8px;
+  color: var(--color-heading);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.hero-current {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-current-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  border-radius: 12px;
+  color: var(--color-primary);
+}
+
+.hero-current-role {
+  margin-top: 2px;
+  color: var(--color-heading);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.hero-current-company {
+  color: var(--color-text);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* =================================
+   SCROLL INDICATOR
+================================= */
+
+.hero-scroll {
+  display: none;
+  align-items: center;
+  align-self: center;
+  gap: 12px;
+  min-height: 40px;
+  margin-top: 20px;
+  padding: 6px 14px;
+
+  color: var(--color-text);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: color var(--transition);
+}
+
+.hero-scroll:hover {
+  color: var(--color-primary);
+}
+
+.hero-scroll-mouse {
+  position: relative;
+  width: 18px;
+  height: 28px;
+  border: 1.5px solid currentColor;
+  border-radius: 10px;
+}
+
+.hero-scroll-dot {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 3px;
+  height: 6px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--color-primary);
+  animation: hero-scroll 1.9s ease-in-out infinite;
+}
+
+@keyframes hero-scroll {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+
+@keyframes hero-ping {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+/* =================================
+   TABLET ≥ 640 — tools card appears, portrait grows
+================================= */
+
+@media (min-width: 640px) {
+  .hero-float--tools {
+    display: block;
+  }
+
+  .hero-float--current {
+    left: -24px;
+  }
+
+  .hero-outline {
+    transform: translate(16px, 16px);
+  }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    padding-block: 40px 36px;
+  }
+
+  .hero-visual {
+    width: min(100%, 460px);
+  }
+
+  .hero-scroll {
+    display: flex;
+  }
+}
+
+/* =================================
+   LAPTOP / DESKTOP ≥ 1024 — two columns
+================================= */
+
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: 32px 28px;
+  }
+
+  .hero-inner {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 56px;
+    padding-inline: 24px;
+  }
+
+  /* Sized to the column, not the viewport */
+  .hero-title {
+    font-size: clamp(2.75rem, 0.6rem + 3.6vw, 4.25rem);
+  }
+
+  .hero-visual {
+    width: min(100%, 500px);
+    justify-self: end;
+  }
+
+  .hero-float--tools {
+    right: -30px;
+  }
+
+  .hero-float--current {
+    left: -44px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .hero-inner {
+    gap: 72px;
+  }
+}
+
+/* Short laptop screens (e.g. 1366×768): tighter rhythm so everything fits above the fold */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .hero {
+    padding-block: 20px 16px;
+  }
+
+  .hero-visual {
+    width: min(100%, 440px);
+  }
+
+  .hero-eyebrow {
+    margin-top: 22px;
+  }
+
+  .hero-title {
+    margin-top: 12px;
+  }
+
+  .hero-description {
+    margin-top: 18px;
+  }
+
+  .hero-services {
+    margin-top: 22px;
+  }
+
+  .hero-actions {
+    margin-top: 26px;
+  }
+
+  .hero-scroll {
+    margin-top: 14px;
+  }
+}
+
+/* Too short for the hint to sit above the fold — drop it */
+@media (max-height: 730px) {
+  .hero-scroll {
+    display: none !important;
+  }
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-status-dot::after,
+  .hero-scroll-dot {
+    animation: none;
+  }
+
+  .hero-scroll-dot {
+    opacity: 1;
+  }
+
+  .hero-card {
+    will-change: auto;
+  }
+}

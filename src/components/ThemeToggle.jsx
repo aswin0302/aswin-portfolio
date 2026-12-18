@@ -1,35 +1,28 @@
+import { Moon, Sun } from "lucide-react";
+import useTheme from "../hooks/useTheme";
+import "./ThemeToggle.css";
 
-import { useEffect, useState } from "react";
-import { Sun, Moon } from "lucide-react";
-
-function ThemeToggle() {
-  const [theme, setTheme] = useState(
-    () => localStorage.getItem("portfolio-theme") || "light"
-  );
-
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("portfolio-theme", theme);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    setTheme((current) =>
-      current === "light" ? "dark" : "light"
-    );
-  };
+function ThemeToggle({ className = "" }) {
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
 
   return (
     <button
-      className="theme-toggle"
+      type="button"
+      role="switch"
+      aria-checked={isDark}
+      aria-label="Dark mode"
+      title={`Switch to ${isDark ? "light" : "dark"} mode`}
+      className={`theme-toggle ${className}`}
       onClick={toggleTheme}
-      aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-      title="Toggle theme"
     >
-      {theme === "light" ? (
-        <Moon size={20} />
-      ) : (
-        <Sun size={20} />
-      )}
+      <span className="theme-toggle__track" aria-hidden="true">
+        <Sun className="theme-toggle__glyph theme-toggle__glyph--sun" size={14} />
+        <Moon className="theme-toggle__glyph theme-toggle__glyph--moon" size={14} />
+        <span className="theme-toggle__thumb">
+          {isDark ? <Moon size={14} /> : <Sun size={14} />}
+        </span>
+      </span>
     </button>
   );
 }
