@@ -2,7 +2,7 @@ import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import { navLinks } from "./data/navigation";
 import Hero from "./sections/Hero";
-import about from "./sections/About";
+import About from "./sections/About";
 import "./App.css";
 
 /* Temporary anchors so every navigation link has a real target.

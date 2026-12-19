@@ -271,3 +271,79 @@ p {
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* =================================
+   SHARED SECTION DESIGN SYSTEM
+================================= */
+
+.section-header {
+  margin-bottom: 48px;
+}
+
+.section-label {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.section-title {
+  max-width: 700px;
+  color: var(--color-heading);
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.section-description {
+  max-width: 600px;
+  margin-top: 16px;
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Shared button group */
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+/* Shared card */
+
+.surface-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: var(--transition);
+}
+
+.surface-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .section-description {
+    font-size: 14px;
+  }
+}
